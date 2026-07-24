@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[Your Name] — Content & Copywriting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#20283A;
+    --paper:#EEECE2;
+    --paper-light:#F6F5EE;
+    --red:#B23A2E;
+    --gold:#A9803F;
+    --gray:#6B6E63;
+    --line: rgba(32,40,58,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+    line-height:1.6;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 28px;}
+  a{color:inherit;}
+
+  /* Focus visibility */
+  a:focus-visible, button:focus-visible{outline:2px solid var(--red);outline-offset:3px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+  }
+
+  .mono{font-family:'IBM Plex Mono',monospace;letter-spacing:0.02em;}
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:20;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+  }
+  header .wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    padding-top:20px;padding-bottom:20px;
+  }
+  .logotype{
+    font-family:'Fraunces',serif;font-weight:600;font-size:1.15rem;
+  }
+  nav{display:flex;gap:28px;}
+  nav a{
+    font-family:'IBM Plex Mono',monospace;font-size:0.78rem;text-transform:uppercase;
+    letter-spacing:0.06em;text-decoration:none;color:var(--gray);
+    padding-bottom:2px;border-bottom:1px solid transparent;
+    transition:color .15s, border-color .15s;
+  }
+  nav a:hover{color:var(--ink);border-color:var(--ink);}
+
+  /* Hero */
+  .hero{padding:88px 0 72px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;font-size:0.78rem;
+    text-transform:uppercase;letter-spacing:0.08em;color:var(--red);
+    margin-bottom:22px;display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--red);}
+  h1{
+    font-family:'Fraunces',serif;font-weight:500;
+    font-size:clamp(2.3rem, 5vw, 3.6rem);
+    line-height:1.08;letter-spacing:-0.01em;
+    max-width:15ch;
+  }
+  .hero-sub{
+    margin-top:24px;max-width:46ch;color:var(--ink);opacity:0.78;
+    font-size:1.05rem;
+  }
+
+  /* Signature element: the edit */
+  .edit-card{
+    margin-top:56px;
+    background:var(--paper-light);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:34px 36px;
+    position:relative;
+    box-shadow: 6px 6px 0 rgba(32,40,58,0.05);
+  }
+  .edit-card .tag{
+    font-family:'IBM Plex Mono',monospace;font-size:0.7rem;
+    text-transform:uppercase;letter-spacing:0.08em;color:var(--gray);
+    margin-bottom:18px;
+  }
+  .draft-line{
+    font-family:'Fraunces',serif;font-size:1.35rem;font-style:italic;
+    color:var(--gray);text-decoration:line-through;text-decoration-color:var(--red);
+    text-decoration-thickness:1.5px;
+    line-height:1.5;
+  }
+  .rewrite-wrap{
+    margin-top:16px;padding-top:16px;border-top:1px dashed var(--line);
+    display:flex;gap:14px;align-items:flex-start;
+  }
+  .rewrite-mark{
+    font-family:'IBM Plex Mono',monospace;color:var(--red);font-size:0.85rem;margin-top:6px;
+    flex-shrink:0;
+  }
+  .rewrite-line{
+    font-family:'Fraunces',serif;font-size:1.35rem;color:var(--ink);line-height:1.5;
+  }
+  .margin-note{
+    margin-top:18px;
+    font-family:'IBM Plex Mono',monospace;font-size:0.75rem;
+    color:var(--gold);
+  }
+
+  section{padding:64px 0;border-top:1px solid var(--line);}
+  .section-head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    margin-bottom:40px;flex-wrap:wrap;gap:10px;
+  }
+  h2{
+    font-family:'Fraunces',serif;font-weight:500;font-size:1.7rem;
+  }
+  .section-count{
+    font-family:'IBM Plex Mono',monospace;font-size:0.78rem;color:var(--gray);
+  }
+
+  /* Services as style-sheet list */
+  .service-row{
+    display:grid;grid-template-columns:1fr 2.3fr;gap:24px;
+    padding:26px 0;border-bottom:1px solid var(--line);
+  }
+  .service-row:last-child{border-bottom:none;}
+  .service-name{
+    font-family:'Fraunces',serif;font-size:1.2rem;font-weight:500;
+  }
+  .service-desc{color:var(--ink);opacity:0.8;font-size:0.98rem;max-width:52ch;}
+  .service-desc .deliver{
+    display:block;margin-top:8px;font-family:'IBM Plex Mono',monospace;
+    font-size:0.75rem;color:var(--gray);text-transform:uppercase;letter-spacing:0.04em;
+  }
+
+  /* Work */
+  .work-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+  @media (max-width:640px){.work-grid{grid-template-columns:1fr;}}
+  .work-card{
+    background:var(--paper-light);border:1px solid var(--line);
+    padding:26px;border-radius:2px;
+    display:flex;flex-direction:column;height:100%;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .work-card:hover{transform:translateY(-3px);box-shadow:5px 5px 0 rgba(32,40,58,0.07);}
+  .work-format{
+    font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:var(--red);
+    text-transform:uppercase;letter-spacing:0.06em;margin-bottom:12px;
+  }
+  .work-title{font-family:'Fraunces',serif;font-size:1.15rem;margin-bottom:10px;}
+  .work-blurb{font-size:0.92rem;color:var(--ink);opacity:0.75;flex-grow:1;}
+  .work-placeholder-flag{
+    margin-top:16px;font-family:'IBM Plex Mono',monospace;font-size:0.68rem;
+    color:var(--gold);border-top:1px dashed var(--line);padding-top:12px;
+  }
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:0.9fr 1.4fr;gap:40px;}
+  @media (max-width:640px){.about-grid{grid-template-columns:1fr;}}
+  .about-label{
+    font-family:'IBM Plex Mono',monospace;font-size:0.75rem;text-transform:uppercase;
+    letter-spacing:0.06em;color:var(--gray);
+  }
+  .about-body p{margin-bottom:16px;color:var(--ink);opacity:0.85;}
+  .about-body p:last-child{margin-bottom:0;}
+
+  /* Testimonial */
+  .quote{
+    font-family:'Fraunces',serif;font-style:italic;font-size:1.5rem;line-height:1.5;
+    max-width:32ch;
+  }
+  .quote-attr{
+    margin-top:20px;font-family:'IBM Plex Mono',monospace;font-size:0.8rem;color:var(--gray);
+  }
+
+  /* Contact */
+  .contact-inner{
+    display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:28px;
+  }
+  .contact-cta h2{max-width:16ch;}
+  .contact-links{display:flex;flex-direction:column;gap:10px;align-items:flex-end;}
+  @media (max-width:640px){.contact-links{align-items:flex-start;}}
+  .contact-links a{
+    font-family:'IBM Plex Mono',monospace;font-size:0.9rem;text-decoration:none;
+    border-bottom:1px solid var(--line);padding-bottom:2px;
+    transition:border-color .15s, color .15s;
+  }
+  .contact-links a:hover{border-color:var(--red);color:var(--red);}
+  .cta-btn{
+    display:inline-block;margin-top:22px;
+    background:var(--ink);color:var(--paper-light);
+    font-family:'IBM Plex Mono',monospace;font-size:0.82rem;text-transform:uppercase;
+    letter-spacing:0.06em;text-decoration:none;
+    padding:14px 26px;border-radius:2px;
+    transition:background .15s;
+  }
+  .cta-btn:hover{background:var(--red);}
+
+  footer{
+    padding:30px 0 50px;
+    font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--gray);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  }
+
+  .edit-hint{
+    font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--red);
+    background:#fff8e0;border:1px dashed var(--gold);padding:2px 6px;border-radius:2px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logotype">[Your Name]</div>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero wrap" style="border-top:none;">
+  <div class="eyebrow">Content &amp; Copywriting</div>
+  <h1>Writing that turns readers into replies, opens, and sales.</h1>
+  <p class="hero-sub">I write content, email, and blog copy for businesses that need words doing actual work — not just filling space. Nine years on the other side of a sales desk taught me what makes someone say yes; now I write the copy that gets them there.</p>
+
+  <div class="edit-card">
+    <div class="tag">Before / After — subject line rewrite</div>
+    <div class="draft-line">"Check out our new product features and updates"</div>
+    <div class="rewrite-wrap">
+      <span class="rewrite-mark">→</span>
+      <span class="rewrite-line">"The feature your customers asked for is live"</span>
+    </div>
+    <div class="margin-note">margin note: same length, names the reader's win instead of the release. Open rate is the only metric that cares.</div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What I write</h2>
+      <span class="section-count mono">04 services</span>
+    </div>
+
+    <div class="service-row">
+      <div class="service-name">Content Writing</div>
+      <div class="service-desc">Website copy, product pages, case studies, and long-form articles built around what your reader needs to know before they act.
+        <span class="deliver">Deliverable: SEO-aware, brand-voice-matched copy, ready to publish</span>
+      </div>
+    </div>
+
+    <div class="service-row">
+      <div class="service-name">Email Copywriting</div>
+      <div class="service-desc">Sequences, newsletters, and one-off campaigns written to be opened, read, and acted on — not archived.
+        <span class="deliver">Deliverable: Subject lines, preview text, and body copy, A/B-ready</span>
+      </div>
+    </div>
+
+    <div class="service-row">
+      <div class="service-name">Blog Writing &amp; Management</div>
+      <div class="service-desc">Editorial calendars, keyword-led topic planning, and consistent publishing so your blog compounds instead of stalling.
+        <span class="deliver">Deliverable: Monthly content calendar + published posts</span>
+      </div>
+    </div>
+
+    <div class="service-row">
+      <div class="service-name">Marketing Writing</div>
+      <div class="service-desc">Ad copy, landing pages, brochures, and pitch decks — the copy that sits at the point of decision.
+        <span class="deliver">Deliverable: Conversion-focused copy with rationale notes</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Recent work</h2>
+      <span class="section-count mono">swap in real samples</span>
+    </div>
+
+    <div class="work-grid">
+      <div class="work-card">
+        <div class="work-format">Email Sequence</div>
+        <div class="work-title">[Client / project name]</div>
+        <div class="work-blurb">[One or two lines: what the brief was, what you wrote, and the result — open rate, reply rate, or revenue if you have it.]</div>
+        <div class="work-placeholder-flag">placeholder — replace with a real sample + link</div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-format">Blog / Article</div>
+        <div class="work-title">[Client / project name]</div>
+        <div class="work-blurb">[What the piece covered, who it was for, and any traffic or engagement result worth noting.]</div>
+        <div class="work-placeholder-flag">placeholder — replace with a real sample + link</div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-format">Website / Landing Page</div>
+        <div class="work-title">[Client / project name]</div>
+        <div class="work-blurb">[What the page was for and what changed after your copy went live.]</div>
+        <div class="work-placeholder-flag">placeholder — replace with a real sample + link</div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-format">Brand / Marketing Collateral</div>
+        <div class="work-title">[Client / project name]</div>
+        <div class="work-blurb">[Brochure, pitch deck, or campaign copy — what it was for and the outcome.]</div>
+        <div class="work-placeholder-flag">placeholder — replace with a real sample + link</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-label">About</div>
+    <div class="about-body">
+      <p>I write copy for a living, but I learned what makes copy work from the other side of the deal — years running full sales cycles, negotiating with clients, and closing on price. I know what a buyer is actually weighing when they read a page, and I write toward that, not around it.</p>
+      <p>I work with businesses that need writing to do a specific job: get the email opened, get the page read to the bottom, get the reader to act. No filler, no generic brand-speak.</p>
+      <p><span class="edit-hint">Edit this paragraph with your real background, industries you've written for, and how you like to work with clients.</span></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="quote">"[Client testimonial goes here — one specific sentence about the result, not just how nice you were to work with.]"</div>
+    <div class="quote-attr">— [Name, role, company]</div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact-inner">
+    <div class="contact-cta">
+      <h2>Have something that needs writing?</h2>
+      <a class="cta-btn" href="mailto:you@example.com">Email me →</a>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:you@example.com">you@example.com</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">Portfolio PDF</a>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <span>© 2026 [Your Name]</span>
+  <span>Content Writing · Email Copywriting · Blog Management · Marketing Writing</span>
+</footer>
+
+</body>
+</html>
